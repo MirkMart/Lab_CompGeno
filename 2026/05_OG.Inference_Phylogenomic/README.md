@@ -93,6 +93,9 @@ Before performing any filtering, check the header used to identify tips in the t
 ```bash
 pip install treeswift #it is a common command to install python modules
 python3 disco.py -i <TREE> -o <OUTPUT> -d "|" -m <N_SPECIES_TO_MAINTAIN> --remove_in_paralogs --keep-labels --verbose > disco.log
+
+# Actual command adapted for OrthoFinder v.3 output
+while IFS=' ' read -r OG tree; do python3 /home/PERSONALE/mirko.martini3/Lab_CompGeno/00_practice/99_scripts/disco.py -i <(echo "$tree") -o ../../../01_DISCO/${OG/:/}.nwk -d "|" -m 4 --remove_in_paralogs --keep-labels --verbose >> ../../../01_DISCO/disco.log; done < <(sed -E 's/[A-Z][a-z]{5}_//g; s/\)n[0-9]*+/\)/g' Resolved_Gene_Trees.txt)
 ```
 
 You can find the disco script here: `/home/PERSONALE/mirko.martini3/Lab_CompGeno/00_practice/99_scripts/disco.py`
@@ -106,7 +109,7 @@ with:
 * --remove_in_paralogs #Remove in-paralogs before rooting/scoring tree.
 * --keep-labels #Keep original leaf labels instead of relabeling them with their species labels
 
-This last option is particularly important since we are using DISCO a bit improperly. Maintaining labels is indispensable since we are working on trees, not orthogroups, so we have to rebuild these last ones after pruning. To do this, we first have to split our DISCO outputs because a single gene tree can yield more than one subtree if it is large enough and informative. Then, you can recreate these orthogroups. Luckily, there is already a script that does both jobs [split_disco_output](/home/PERSONALE/mirko.martini3/Lab_CompGeno/00_practice/99_scripts/split_disco_output.sh). The only thing to do is to specify, as the first positional variable, the folder that contains all the OGs inferred by OrthoFinder. Before anything else, remember to delete those files that did not pass our filter and were not populated (N.B. try to do it yourself)
+This last option is particularly important since we are using DISCO a bit improperly. Maintaining labels is indispensable since we are working on trees, not orthogroups, so we have to rebuild them after pruning. To do this, we first have to split our DISCO outputs because a single gene tree can yield more than one subtree if it is large enough and informative. Then, you can recreate these orthogroups. Luckily, there is already a script that does both jobs [split_disco_output](/home/PERSONALE/mirko.martini3/Lab_CompGeno/00_practice/99_scripts/split_disco_output.sh). The only thing to do is to specify, as the first positional variable, the folder that contains all the OGs inferred by OrthoFinder. Before anything else, remember to delete those files that did not pass our filter and were not populated (N.B. try to do it yourself)
 
 You can find the script `split_disco_output.sh` in `/home/PERSONALE/mirko.martini3/Lab_CompGeno/00_practice/99_scripts/split_disco_output.sh`
 
