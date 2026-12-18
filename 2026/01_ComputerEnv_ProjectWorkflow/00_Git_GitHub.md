@@ -85,7 +85,7 @@ The command `git commit --amend` is a very useful resource when you need to upda
 ```bash
 # Remotes
 git remote -v #Show remote synched repository
-git remote set-url origin <new_url> #used to change remote synching url. Usefult when selected hhtps instead of ssh
+git remote set-url origin <new_url> #used to change remote synching url. Useful when selected hhtps instead of ssh
 git remote show origin #Show many usefult statistics, display the new URL for both fetch and push operations, list the local branches, and confirm that they are tracked
 
 # Branches
